@@ -8,11 +8,11 @@ const ASSETS_TO_CACHE = [
   './historial.html',
   './manifest.json',
   './icon-512.png',
-  './js/store.js',
-  './js/dashboard.js',
-  './js/anadir.js',
-  './js/historial.js',
-  './js/configuracion.js'
+  './store.js',
+  './dashboard.js',
+  './anadir.js',
+  './historial.js',
+  './configuracion.js'
 ];
 
 self.addEventListener('install', event => {
