@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#fff0ee",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "background": "#f8fafb",
+                        "on-primary-container": "#d0fbff",
+                        "surface": "#f8fafb",
+                        "primary-fixed-dim": "#7ad5dd",
+                        "tertiary-container": "#c44043",
+                        "on-tertiary-fixed-variant": "#8c1520",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#000767",
+                        "surface-dim": "#d8dadb",
+                        "outline": "#6e797a",
+                        "primary": "#006067",
+                        "on-tertiary-fixed": "#410006",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "primary-container": "#007b83",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#27308a",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed-dim": "#ffb3b0",
+                        "surface-tint": "#006970",
+                        "tertiary-fixed": "#ffdad8",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#7ad5dd",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e0e0ff",
+                        "surface-container-high": "#e6e8e9",
+                        "secondary": "#4c56af",
+                        "secondary-container": "#959efd",
+                        "surface-container-low": "#f2f4f5",
+                        "primary-fixed": "#96f1fa",
+                        "tertiary": "#a3272d",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-container": "#eceeef",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#3e494a",
+                        "outline-variant": "#bdc9ca",
+                        "surface-bright": "#f8fafb",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed": "#002022"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+      <!-- PWA Setup -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Paguena">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW failed', err));
+            });
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-4">
+<button class="text-teal-800 dark:text-teal-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-teal-900 dark:text-teal-100 font-headline">Voyager</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a woman with a confident expression, soft natural sunlight, professional photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvxLJ15kN-Zg5sPp4KNQncRTSvBICT8syhH-RPzuIfn8TmSVVmWPWUw5bkmd0ZN2dhguDaq6gw3YM98PHU6-wdgLFwnQEdjrwLEi_RbRiPRm2n4T-n-0QGWgaByBXgskoy_VtLEHKvI3ma9xwz_nu47Xk_9Ua7odzhHjrTStMnHwuA1v-yokvblNWs1FdD8ZaD47acezPXctqTbLU5VwXWvgRf2IfBSQzkjIRDPklot0evwJCsWDgBpNR3MkJMC3G05GC7SNB-Uiai"/>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto">
+<!-- Hero Section: History Context -->
+<section class="mb-10">
+<span class="text-outline font-label uppercase tracking-[0.05rem] text-[0.65rem] font-bold">TRIP ARCHIVE</span>
+<h2 class="text-4xl font-extrabold font-headline text-on-surface mt-1 tracking-tight">Italian Summer</h2>
+<p class="text-on-surface-variant mt-2 max-w-md">Documenting the flavors and sights from Amalfi to Florence. Total spent: <span class="font-bold text-primary">€4,820.00</span></p>
+</section>
+<!-- Horizontal Scroll of Days -->
+<section class="mb-12 overflow-hidden">
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4 -mx-6 px-6">
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-primary-container text-on-primary-container flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">12</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-80 uppercase">DAY 01</span>
+</div>
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-surface-container-low text-on-surface flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">13</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-60 uppercase">DAY 02</span>
+</div>
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-surface-container-low text-on-surface flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">14</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-60 uppercase">DAY 03</span>
+</div>
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-surface-container-low text-on-surface flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">15</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-60 uppercase">DAY 04</span>
+</div>
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-surface-container-low text-on-surface flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">16</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-60 uppercase">DAY 05</span>
+</div>
+<div class="flex-shrink-0 w-24 h-32 rounded-3xl bg-surface-container-low text-on-surface flex flex-col items-center justify-center transition-transform hover:scale-95 duration-200 cursor-pointer">
+<span class="font-label text-[0.65rem] font-bold tracking-widest mb-1 uppercase">JUL</span>
+<span class="text-3xl font-headline font-extrabold">17</span>
+<span class="font-label text-[0.65rem] mt-1 opacity-60 uppercase">DAY 06</span>
+</div>
+</div>
+</section>
+<!-- Category Breakdown Bento Grid -->
+<section class="mb-12">
+<h3 class="text-xs font-bold font-label tracking-[0.1rem] text-outline mb-6 uppercase">Category Allocation</h3>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Food & Drink -->
+<div class="md:col-span-2 bg-surface-container-low rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="restaurant">restaurant</span>
+</div>
+<h4 class="text-xl font-bold font-headline">Food &amp; Drink</h4>
+<p class="text-on-surface-variant text-sm mt-1">Gourmet experiences &amp; casual bites</p>
+</div>
+<div class="mt-8 flex items-end justify-between relative z-10">
+<div>
+<span class="text-2xl font-bold font-headline">€1,420</span>
+<span class="text-xs text-outline block">29% of budget</span>
+</div>
+<div class="flex gap-1 h-12 items-end">
+<div class="w-2 h-6 bg-secondary/20 rounded-full"></div>
+<div class="w-2 h-8 bg-secondary/40 rounded-full"></div>
+<div class="w-2 h-12 bg-secondary rounded-full"></div>
+<div class="w-2 h-10 bg-secondary/60 rounded-full"></div>
+<div class="w-2 h-7 bg-secondary/30 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Transport -->
+<div class="bg-surface-container-low rounded-3xl p-6 flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-2xl bg-primary-fixed-dim/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="train">train</span>
+</div>
+<h4 class="font-bold font-headline">Transport</h4>
+</div>
+<div class="mt-4">
+<span class="text-xl font-bold font-headline">€840</span>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-2">
+<div class="h-full w-2/3 bg-gradient-to-r from-secondary to-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Leisure -->
+<div class="bg-surface-container-low rounded-3xl p-6 flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-2xl bg-tertiary-fixed/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="theater_comedy">theater_comedy</span>
+</div>
+<h4 class="font-bold font-headline">Leisure</h4>
+</div>
+<div class="mt-4">
+<span class="text-xl font-bold font-headline">€2,100</span>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-2">
+<div class="h-full w-full bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transaction List -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xs font-bold font-label tracking-[0.1rem] text-outline uppercase">Recent Activity</h3>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item -->
+<div class="group bg-surface-container-low hover:bg-surface-container-lowest transition-all duration-300 rounded-3xl p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0">
+<img alt="Cocktail" class="w-full h-full object-cover" data-alt="close up of a colorful negroni cocktail on a marble table at an outdoor italian cafe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZkJfcZXEnWif2RPqT3vrjEap6wVfyC8aqnjhVRXIaoJvyUY6_5JFh7VkwG15yP170rnTz0iRZ1VpNEyEEc8O2wMb2NlE_BtTIJWFl1gffQeaPZH-ZI4E9pTyl8DMdCIqdHW_146tCMb0_uPvaf4e1H0ORDodybOo0Rh6evTIsklV1FgOJoQV0TMEkqggepPg2R4uOPOnzDJDqq1EGcNDMOXw9Go5-xD3g_z4Q1icdMzB3gzPz3zckqvttsrGn4jVvEIJV4UdHTx1M"/>
+</div>
+<div class="flex-grow">
+<h5 class="font-bold font-headline text-on-surface">Harry's Bar Venice</h5>
+<p class="text-on-surface-variant text-sm">Food &amp; Drink • 14:30 PM</p>
+</div>
+<div class="text-right">
+<span class="block font-bold font-headline text-lg">€65.00</span>
+<span class="text-[0.65rem] font-bold font-label text-outline uppercase tracking-wider">COMPLETED</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="group bg-surface-container-low hover:bg-surface-container-lowest transition-all duration-300 rounded-3xl p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed-dim/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="directions_boat">directions_boat</span>
+</div>
+<div class="flex-grow">
+<h5 class="font-bold font-headline text-on-surface">Amalfi Ferry Ticket</h5>
+<p class="text-on-surface-variant text-sm">Transportation • 09:15 AM</p>
+</div>
+<div class="text-right">
+<span class="block font-bold font-headline text-lg">€22.50</span>
+<span class="text-[0.65rem] font-bold font-label text-outline uppercase tracking-wider">COMPLETED</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="group bg-surface-container-low hover:bg-surface-container-lowest transition-all duration-300 rounded-3xl p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0">
+<img alt="Museum" class="w-full h-full object-cover" data-alt="dramatic wide angle shot of the interior of a historic italian museum with grand sculptures and marble floors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5AgPH6N1xjhPyBx6NU3oy0nbs7ieHtxxYcXU7g4ZQ3i9aZoszJUjw9amJaboAp5NMJMtE0dRb1JnfXnuOXBH3OpYCUmtUIq6DTL7YurUS_P0BHtrx7gFp3Cv9gj1_HHSFTUB-Y1xajyFoTpat6uDYvp_Am3Urif8hUV8V3rTHp27vxVkWNAXOW-GL15_b9v8np5vfgSyJCy8vFLdOQeSaIet5c2FXAvfYbzbwUOrsQlhOJxeD8ksu2cc9Nrgpd5GlpeRb_zMPInwW"/>
+</div>
+<div class="flex-grow">
+<h5 class="font-bold font-headline text-on-surface">Uffizi Gallery Entry</h5>
+<p class="text-on-surface-variant text-sm">Leisure • Yesterday</p>
+</div>
+<div class="text-right">
+<span class="block font-bold font-headline text-lg text-tertiary">€120.00</span>
+<span class="text-[0.65rem] font-bold font-label text-tertiary uppercase tracking-wider">ADJUSTED</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="group bg-surface-container-low hover:bg-surface-container-lowest transition-all duration-300 rounded-3xl p-4 flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="local_mall">local_mall</span>
+</div>
+<div class="flex-grow">
+<h5 class="font-bold font-headline text-on-surface">Leather Workshop</h5>
+<p class="text-on-surface-variant text-sm">Shopping • 2 Days ago</p>
+</div>
+<div class="text-right">
+<span class="block font-bold font-headline text-lg">€245.00</span>
+<span class="text-[0.65rem] font-bold font-label text-outline uppercase tracking-wider">COMPLETED</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-4px_32px_-4px_rgba(0,0,0,0.06)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="index.html">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="text-[0.65rem] font-label font-bold uppercase tracking-[0.05rem]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-teal-100/80 dark:bg-teal-900/40 text-teal-900 dark:text-teal-100 rounded-2xl px-4 py-2 hover:opacity-80 transition-opacity scale-98" href="historial.html">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="text-[0.65rem] font-label font-bold uppercase tracking-[0.05rem]">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="anadir.html">
+<span class="material-symbols-outlined mb-1" data-icon="add_circle">add_circle</span>
+<span class="text-[0.65rem] font-label font-bold uppercase tracking-[0.05rem]">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="configuracion.html">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="text-[0.65rem] font-label font-bold uppercase tracking-[0.05rem]">Settings</span>
+</a>
+</nav>
+<!-- Scripts -->
+<script src="js/store.js?v=2"></script>
+<script src="js/historial.js?v=2"></script>
+</body></html>

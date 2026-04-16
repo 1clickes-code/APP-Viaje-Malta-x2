@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyager | Travel Expense Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-container": "#fff0ee",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "background": "#f8fafb",
+                    "on-primary-container": "#d0fbff",
+                    "surface": "#f8fafb",
+                    "primary-fixed-dim": "#7ad5dd",
+                    "tertiary-container": "#c44043",
+                    "on-tertiary-fixed-variant": "#8c1520",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#000767",
+                    "surface-dim": "#d8dadb",
+                    "outline": "#6e797a",
+                    "primary": "#006067",
+                    "on-tertiary-fixed": "#410006",
+                    "on-secondary-fixed-variant": "#343d96",
+                    "primary-container": "#007b83",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#27308a",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-fixed-dim": "#ffb3b0",
+                    "surface-tint": "#006970",
+                    "tertiary-fixed": "#ffdad8",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#eff1f2",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#7ad5dd",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#e0e0ff",
+                    "surface-container-high": "#e6e8e9",
+                    "secondary": "#4c56af",
+                    "secondary-container": "#959efd",
+                    "surface-container-low": "#f2f4f5",
+                    "primary-fixed": "#96f1fa",
+                    "tertiary": "#a3272d",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-container": "#eceeef",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3e494a",
+                    "outline-variant": "#bdc9ca",
+                    "surface-bright": "#f8fafb",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#002022"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f8fafb; color: #191c1d; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 32px 64px -12px rgba(25, 28, 29, 0.06);
+        }
+        .radial-progress {
+            background: conic-gradient(from 0deg, #007b83 0%, #007b83 70%, #e1e3e4 70%, #e1e3e4 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+      <!-- PWA Setup -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Paguena">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW failed', err));
+            });
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors duration-200 ease-in-out scale-95">
+<span class="material-symbols-outlined text-teal-800" data-icon="menu">menu</span>
+</button>
+<span class="text-xl font-bold tracking-tight text-teal-900">Voyager</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a woman traveler with a soft cinematic lighting and natural background blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxL7uj2D_LGFWyGBopFUTDSMquj0ZaNbwjbZsGG6xnlx0gRamC1-1bL-NMOm8lVfMV96iMMtTeYdOrPX4mSzu1kfcg4-9UFEjYAtaX3BGG5-0qWHAwSjuYmYe95HamxrKYIhSTeQRfG3qeSngwr15EBhkw93rnbiHh9w7B3th32e0XL-y1RZChtT547RiMLhZ1LrbWlrCSNpbdxcJNVO_OrWGkZWrYmaigA4H47gD6ycfuFMqML5B5mrl9w7AdxAoVgArxsjDtYEo0"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto space-y-10">
+<!-- Hero: Budget Circle -->
+<section class="relative flex flex-col items-center">
+<div class="relative w-72 h-72 rounded-full flex items-center justify-center p-4">
+<!-- Circular Track -->
+<div class="absolute inset-0 rounded-full border-[12px] border-surface-container-highest"></div>
+<!-- Dynamic Progress (Simplified with SVG for better design control) -->
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-primary-container" cx="144" cy="144" fill="transparent" r="132" stroke="currentColor" stroke-dasharray="829" stroke-dashoffset="248" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="text-center z-10 space-y-1">
+<span class="block font-label text-xs tracking-widest text-outline uppercase font-bold">Today's Balance</span>
+<h1 class="text-6xl font-extrabold text-on-surface tracking-tighter">$50</h1>
+<span class="block font-label text-sm text-primary font-semibold">remaining</span>
+</div>
+</div>
+<!-- Recommendation Pill -->
+<div class="mt-[-24px] z-20 bg-surface-container-lowest editorial-shadow rounded-3xl px-8 py-5 text-center max-w-xs border border-outline-variant/10">
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                    You're doing great! You can afford a <span class="text-tertiary font-bold">nice dinner</span> tonight.
+                </p>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="space-y-4">
+<h2 class="text-lg font-bold px-1">Quick Log</h2>
+<div class="grid grid-cols-4 gap-4">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-3xl bg-primary-fixed-dim/20 flex items-center justify-center group-hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="restaurant">restaurant</span>
+</div>
+<span class="text-xs font-label font-bold text-outline uppercase tracking-wider">Food</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-3xl bg-secondary-container/20 flex items-center justify-center group-hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="commute">commute</span>
+</div>
+<span class="text-xs font-label font-bold text-outline uppercase tracking-wider">Transit</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-3xl bg-tertiary-fixed-dim/20 flex items-center justify-center group-hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="text-xs font-label font-bold text-outline uppercase tracking-wider">Shop</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-3xl bg-surface-container-high flex items-center justify-center group-hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-outline" data-icon="more_horiz">more_horiz</span>
+</div>
+<span class="text-xs font-label font-bold text-outline uppercase tracking-wider">Other</span>
+</button>
+</div>
+</section>
+<!-- Trip Summary Bento -->
+<section class="space-y-4">
+<div class="flex justify-between items-end px-1">
+<h2 class="text-lg font-bold">Trip Progress</h2>
+<span class="text-sm font-semibold text-primary">Day 4 of 12</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Large Card -->
+<div class="col-span-2 p-6 rounded-3xl bg-surface-container-low flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="cursor-pointer hover:bg-surface-container-highest transition-colors rounded-xl -mx-2 px-2 py-1" onclick="window.location.href='historial.html'" title="Ver historial de gastos">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest">Total Spent</span>
+<div class="text-3xl font-bold text-on-surface">$1,240.00</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest">Budget</span>
+<div class="text-xl font-semibold text-outline-variant">$3,500</div>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-primary-container rounded-full w-[35%]"></div>
+</div>
+</div>
+<!-- Secondary Cards -->
+<div class="p-5 rounded-3xl bg-white flex flex-col gap-2 editorial-shadow">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="receipt_long">receipt_long</span>
+</div>
+<span class="text-xs font-label font-bold text-outline uppercase tracking-widest">Daily Avg</span>
+<div class="text-xl font-bold">$310.00</div>
+</div>
+<div class="p-5 rounded-3xl bg-primary text-on-primary flex flex-col gap-2 editorial-shadow">
+<div class="w-10 h-10 rounded-xl bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="savings">savings</span>
+</div>
+<span class="text-xs font-label font-bold text-primary-fixed opacity-70 uppercase tracking-widest">Projected Saved</span>
+<div class="text-xl font-bold">$245.00</div>
+</div>
+</div>
+</section>
+<!-- Payer Breakdown -->
+<section class="space-y-4">
+    <h2 class="text-lg font-bold px-1">Payer Breakdown</h2>
+    <div class="px-6 py-4 rounded-3xl bg-surface-container-low" id="payer-breakdown-container">
+        <!-- JS injected bars -->
+    </div>
+</section>
+<!-- Aesthetic Destination Card -->
+<section class="pb-10">
+<div class="relative w-full h-48 rounded-3xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="cinematic view of colorful coastal houses in Positano Italy during a soft sunset with deep blue water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ3-qyAe8xqN10n2EnvPTzkSIgqJVgrrjEi0p96aU4rPyvkBDejMkgFokVpipS3T1sB6NJpM1Kn2TZtDwzq3EeK01sdhUMBjAKXMXRB_CodG4Bh3l8exh9uvRH-3fXmLip2zwpK4l9F_lcWWWO5doLNr2rRe0QQosqtYmhe12qxdNnAIAUbwoiIYle1b17SKlhOSBzNdv8-Kv-NI69-PsosnSjC2-HvZNQCIF36qzxibTkK8ZI4-G33Mdo-7ptCSdSNujOXgKTMuK_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-teal-900/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<span class="text-xs font-label tracking-widest uppercase font-bold">Amalfi Coast, Italy</span>
+</div>
+<h3 class="text-2xl font-bold">Summer Escape '24</h3>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-4px_32px_-4px_rgba(0,0,0,0.06)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center bg-teal-100/80 dark:bg-teal-900/40 text-teal-900 dark:text-teal-100 rounded-2xl px-4 py-2 hover:opacity-80 transition-opacity Active: scale 0.98x transition-transform duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-[0.05rem] mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="historial.html">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-[0.05rem] mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="anadir.html">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-[0.05rem] mt-1">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2 hover:opacity-80 transition-opacity" href="configuracion.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-[0.05rem] mt-1">Settings</span>
+</a>
+</nav>
+<!-- FAB (Suppressed on this screen per mandate as primary action is represented in list, but used here to demonstrate category-aligned intent if needed. Actually, "Add" is in Nav, so we skip standard FAB to avoid duplication unless specific) -->
+<!-- Scripts -->
+<script src="js/store.js?v=2"></script>
+<script src="js/dashboard.js?v=2"></script>
+</body></html>

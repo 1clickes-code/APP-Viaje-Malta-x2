@@ -1,0 +1,16 @@
+{
+  "name": "Paguena Travel App",
+  "short_name": "Paguena",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafb",
+  "theme_color": "#006067",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
